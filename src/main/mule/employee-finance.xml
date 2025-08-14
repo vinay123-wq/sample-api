@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="5ff04468-46ef-4578-8757-bd26dbe51d19" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="get-all-employee-financeFlow" doc:id="5ca6c074-f0de-4dd8-92b3-79a8536c7424" >
+		<http:listener doc:name="Listener" doc:id="8572efd7-29c6-43fd-9c74-c4fb77cd4b66" config-ref="HTTP_Listener_config" allowedMethods="GET" path="employees"/>
+		<logger level="INFO" doc:name="Logger" doc:id="1790e529-9554-4a52-919d-9df310d8f9ed" message="flow started"/>
+		<ee:transform doc:name="Transform Message" doc:id="1c04e13f-b1b5-4fe3-85b1-0713f1505553" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+[{
+		"id": 1,
+		"employee_name": "Tiger Nixon",
+		"employee_salary": 320800,
+		"employee_age": 61,
+		"profile_image": ""
+	},{
+		"id": 2,
+		"employee_name": "Garrett Winters",
+		"employee_salary": 170750,
+		"employee_age": 63,
+		"profile_image": ""
+	},{
+		"id": 3,
+		"employee_name": "Ashton Cox",
+		"employee_salary": 86000,
+		"employee_age": 66,
+		"profile_image": ""
+	},{
+		"id": 4,
+		"employee_name": "Cedric Kelly",
+		"employee_salary": 433060,
+		"employee_age": 22,
+		"profile_image": ""
+	},{
+		"id": 5,
+		"employee_name": "Airi Satou",
+		"employee_salary": 162700,
+		"employee_age": 33,
+		"profile_image": ""
+	},{
+		"id": 6,
+		"employee_name": "Brielle Williamson",
+		"employee_salary": 372000,
+		"employee_age": 61,
+		"profile_image": ""
+	},{
+		"id": 7,
+		"employee_name": "Herrod Chandler",
+		"employee_salary": 137500,
+		"employee_age": 59,
+		"profile_image": ""
+	},{
+		"id": 8,
+		"employee_name": "Rhona Davidson",
+		"employee_salary": 327900,
+		"employee_age": 55,
+		"profile_image": ""
+	},{
+		"id": 9,
+		"employee_name": "Colleen Hurst",
+		"employee_salary": 205500,
+		"employee_age": 39,
+		"profile_image": ""
+	},{
+		"id": 10,
+		"employee_name": "Sonya Frost",
+		"employee_salary": 103600,
+		"employee_age": 23,
+		"profile_image": ""
+	},{
+		"id": 11,
+		"employee_name": "Jena Gaines",
+		"employee_salary": 90560,
+		"employee_age": 30,
+		"profile_image": ""
+	},{
+		"id": 12,
+		"employee_name": "Quinn Flynn",
+		"employee_salary": 342000,
+		"employee_age": 22,
+		"profile_image": ""
+	},{
+		"id": 13,
+		"employee_name": "Charde Marshall",
+		"employee_salary": 470600,
+		"employee_age": 36,
+		"profile_image": ""
+	},{
+		"id": 14,
+		"employee_name": "Haley Kennedy",
+		"employee_salary": 313500,
+		"employee_age": 43,
+		"profile_image": ""
+	},{
+		"id": 15,
+		"employee_name": "Tatyana Fitzpatrick",
+		"employee_salary": 385750,
+		"employee_age": 19,
+		"profile_image": ""
+	},{
+		"id": 16,
+		"employee_name": "Michael Silva",
+		"employee_salary": 198500,
+		"employee_age": 66,
+		"profile_image": ""
+	},{
+		"id": 17,
+		"employee_name": "Paul Byrd",
+		"employee_salary": 725000,
+		"employee_age": 64,
+		"profile_image": ""
+	},{
+		"id": 18,
+		"employee_name": "Gloria Little",
+		"employee_salary": 237500,
+		"employee_age": 59,
+		"profile_image": ""
+	},{
+		"id": 19,
+		"employee_name": "Bradley Greer",
+		"employee_salary": 132000,
+		"employee_age": 41,
+		"profile_image": ""
+	},{
+		"id": 20,
+		"employee_name": "Dai Rios",
+		"employee_salary": 217500,
+		"employee_age": 35,
+		"profile_image": ""
+	},{
+		"id": 21,
+		"employee_name": "Jenette Caldwell",
+		"employee_salary": 345000,
+		"employee_age": 30,
+		"profile_image": ""
+	},{
+		"id": 22,
+		"employee_name": "Yuri Berry",
+		"employee_salary": 675000,
+		"employee_age": 40,
+		"profile_image": ""
+	},{
+		"id": 23,
+		"employee_name": "Caesar Vance",
+		"employee_salary": 106450,
+		"employee_age": 21,
+		"profile_image": ""
+	},{
+		"id": 24,
+		"employee_name": "Doris Wilder",
+		"employee_salary": 85600,
+		"employee_age": 23,
+		"profile_image": ""
+	}]]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+	<flow name="employee-financeFlow" doc:id="76c6212e-23b5-47ea-a790-f8df350d7db3" >
+		<http:listener doc:name="Listener" doc:id="44ecae4e-7ec1-484b-ae3a-eead1a9b849a" config-ref="HTTP_Listener_config" path="employee/{id}" allowedMethods="GET"/>
+		<logger level="INFO" doc:name="Logger" doc:id="53ba1b82-5767-47aa-8f3a-9f3dcf72b681" message="flow started"/>
+		<ee:transform doc:name="Set Payload Request" doc:id="a67f5d2f-1d7f-44de-84d1-1b2bc03e93b2">
+			<ee:message>
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/java
+---
+[{
+		"id": 1,
+		"employee_name": "Tiger Nixon",
+		"employee_salary": 320800,
+		"employee_age": 61,
+		"profile_image": ""
+	},{
+		"id": 2,
+		"employee_name": "Garrett Winters",
+		"employee_salary": 170750,
+		"employee_age": 63,
+		"profile_image": ""
+	},{
+		"id": 3,
+		"employee_name": "Ashton Cox",
+		"employee_salary": 86000,
+		"employee_age": 66,
+		"profile_image": ""
+	},{
+		"id": 4,
+		"employee_name": "Cedric Kelly",
+		"employee_salary": 433060,
+		"employee_age": 22,
+		"profile_image": ""
+	},{
+		"id": 5,
+		"employee_name": "Airi Satou",
+		"employee_salary": 162700,
+		"employee_age": 33,
+		"profile_image": ""
+	},{
+		"id": 6,
+		"employee_name": "Brielle Williamson",
+		"employee_salary": 372000,
+		"employee_age": 61,
+		"profile_image": ""
+	},{
+		"id": 7,
+		"employee_name": "Herrod Chandler",
+		"employee_salary": 137500,
+		"employee_age": 59,
+		"profile_image": ""
+	},{
+		"id": 8,
+		"employee_name": "Rhona Davidson",
+		"employee_salary": 327900,
+		"employee_age": 55,
+		"profile_image": ""
+	},{
+		"id": 9,
+		"employee_name": "Colleen Hurst",
+		"employee_salary": 205500,
+		"employee_age": 39,
+		"profile_image": ""
+	},{
+		"id": 10,
+		"employee_name": "Sonya Frost",
+		"employee_salary": 103600,
+		"employee_age": 23,
+		"profile_image": ""
+	},{
+		"id": 11,
+		"employee_name": "Jena Gaines",
+		"employee_salary": 90560,
+		"employee_age": 30,
+		"profile_image": ""
+	},{
+		"id": 12,
+		"employee_name": "Quinn Flynn",
+		"employee_salary": 342000,
+		"employee_age": 22,
+		"profile_image": ""
+	},{
+		"id": 13,
+		"employee_name": "Charde Marshall",
+		"employee_salary": 470600,
+		"employee_age": 36,
+		"profile_image": ""
+	},{
+		"id": 14,
+		"employee_name": "Haley Kennedy",
+		"employee_salary": 313500,
+		"employee_age": 43,
+		"profile_image": ""
+	},{
+		"id": 15,
+		"employee_name": "Tatyana Fitzpatrick",
+		"employee_salary": 385750,
+		"employee_age": 19,
+		"profile_image": ""
+	},{
+		"id": 16,
+		"employee_name": "Michael Silva",
+		"employee_salary": 198500,
+		"employee_age": 66,
+		"profile_image": ""
+	},{
+		"id": 17,
+		"employee_name": "Paul Byrd",
+		"employee_salary": 725000,
+		"employee_age": 64,
+		"profile_image": ""
+	},{
+		"id": 18,
+		"employee_name": "Gloria Little",
+		"employee_salary": 237500,
+		"employee_age": 59,
+		"profile_image": ""
+	},{
+		"id": 19,
+		"employee_name": "Bradley Greer",
+		"employee_salary": 132000,
+		"employee_age": 41,
+		"profile_image": ""
+	},{
+		"id": 20,
+		"employee_name": "Dai Rios",
+		"employee_salary": 217500,
+		"employee_age": 35,
+		"profile_image": ""
+	},{
+		"id": 21,
+		"employee_name": "Jenette Caldwell",
+		"employee_salary": 345000,
+		"employee_age": 30,
+		"profile_image": ""
+	},{
+		"id": 22,
+		"employee_name": "Yuri Berry",
+		"employee_salary": 675000,
+		"employee_age": 40,
+		"profile_image": ""
+	},{
+		"id": 23,
+		"employee_name": "Caesar Vance",
+		"employee_salary": 106450,
+		"employee_age": 21,
+		"profile_image": ""
+	},{
+		"id": 24,
+		"employee_name": "Doris Wilder",
+		"employee_salary": 85600,
+		"employee_age": 23,
+		"profile_image": ""
+	}]]]></ee:set-payload>
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="empID" ><![CDATA[attributes.uriParams.id]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+		<ee:transform doc:name="Set Response" doc:id="a17cc950-ccee-4289-890d-b41fa62c6aa4" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+(payload filter($.id as String == vars.empID ))[0]]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+</mule>
